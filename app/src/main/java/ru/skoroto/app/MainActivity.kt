@@ -50,7 +50,7 @@ class MainActivity : Activity() {
             settings.databaseEnabled = true
             settings.useWideViewPort = true
             settings.loadWithOverviewMode = true
-            settings.javaScriptCanOpenWindowsAutomatically = false
+            settings.javaScriptCanOpenWindowsAutomatically = true
             settings.setSupportMultipleWindows(false)
             settings.allowFileAccess = false
             settings.allowContentAccess = false
@@ -58,7 +58,7 @@ class MainActivity : Activity() {
                 override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                     val uri = request?.url ?: return false
                     val host = uri.host ?: return true
-                    return !(host == "skoroto.ru" || host.endsWith(".skoroto.ru"))
+                    return !(host == "skoroto.ru" || host.endsWith(".skoroto.ru") || host == "nodacdn.net" || host.endsWith(".nodacdn.net"))
                 }
                 override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                     this@MainActivity.progress.visibility = View.VISIBLE
