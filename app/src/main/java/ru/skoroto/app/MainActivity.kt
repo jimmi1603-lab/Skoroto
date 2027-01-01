@@ -61,17 +61,17 @@ class MainActivity : Activity() {
                     return !(host == "skoroto.ru" || host.endsWith(".skoroto.ru"))
                 }
                 override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
-                    progress.visibility = View.VISIBLE
-                    progress.progress = 5
+                    this@MainActivity.progress.visibility = View.VISIBLE
+                    this@MainActivity.progress.progress = 5
                     errorView.visibility = View.GONE
                     webView.visibility = View.VISIBLE
                 }
                 override fun onPageFinished(view: WebView?, url: String?) {
-                    progress.visibility = View.GONE
+                    this@MainActivity.progress.visibility = View.GONE
                 }
                 override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
                     if (request?.isForMainFrame == true) {
-                        progress.visibility = View.GONE
+                        this@MainActivity.progress.visibility = View.GONE
                         webView.visibility = View.GONE
                         errorView.visibility = View.VISIBLE
                     }
@@ -79,8 +79,8 @@ class MainActivity : Activity() {
             }
             webChromeClient = object : WebChromeClient() {
                 override fun onProgressChanged(view: WebView?, newProgress: Int) {
-                    progress.progress = newProgress
-                    if (newProgress >= 100) progress.visibility = View.GONE
+                    this@MainActivity.progress.progress = newProgress
+                    if (newProgress >= 100) this@MainActivity.progress.visibility = View.GONE
                 }
             }
         }
